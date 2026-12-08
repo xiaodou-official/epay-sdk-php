@@ -78,14 +78,13 @@ final class EpayClient
     public function queryOrder(string $gateway, string $pid, string $secret, string $outTradeNo): array
     {
         $base = $this->gatewayBase($gateway);
+        // api.php 认证约定：查询面不带 MD5 签名，要求直传 key＝商户密钥。
         $params = [
             'act' => 'order',
             'pid' => $pid,
+            'key' => $secret,
             'out_trade_no' => $outTradeNo,
-            'sign_type' => 'MD5',
-            'sign' => '',
         ];
-        $params['sign'] = EpaySign::computeSign($params, $secret);
 
         return $this->postForm($base . '/api.php', $params);
     }
