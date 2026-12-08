@@ -1,0 +1,22 @@
+{
+    "name": "xiaodou/epay-sdk-php",
+    "description": "易支付协议（MD5 签名家族）PHP SDK：建单/查单/通知验签，PHP 8+ 标准函数，金标向量自检",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Xiaodou\\Epay\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "php test/self_test.php"
+    },
+    "keywords": ["epay", "epay-sdk", "payment", "payment-gateway", "md5", "alipay", "wechat-pay"],
+    "homepage": "https://xdfair.cn/docs/epay-compat/",
+    "support": {
+        "source": "https://github.com/xiaodou-official/epay-sdk-php"
+    }
+}
